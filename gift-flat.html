@@ -16,16 +16,34 @@
   <!-- web-only -->
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="拆开杯套，看看今天给你做了什么。">
-  <script>if(location.hash.startsWith('#gift='))document.documentElement.classList.add('gift-boot')</script>
-  <style>.gift-boot body:before{content:'奶茶送到啦，正在打开…';position:fixed;inset:0;display:grid;place-items:center;z-index:39;background:#fff4eb;color:#724024}</style>
+  <style>.gift-boot #opening-gift[hidden]{display:flex!important}</style>
   <!-- end-web -->
-  <script type="module" crossorigin src="./assets/index-BgA4zKrM.js"></script>
+  <script type="module" crossorigin src="./assets/index-BYXzw2yG.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/three-_lxpiBko.js">
   <link rel="stylesheet" crossorigin href="./assets/index-CIYoP-Ek.css">
 </head>
 <body>
   <img src="./covers/flat.jpg" alt="" aria-hidden="true" style="position:fixed;left:-600px;width:360px;height:360px">
   <script>if(!location.hash.startsWith('#gift='))location.replace('./')</script>
+<!-- web-only -->
+<div id="opening-gift" hidden><strong id="opening-text">奶茶送到啦，正在打开…</strong><a id="make-new" hidden href="./">我也做一杯</a></div>
+<script>
+  // Use one loading screen from the first paint through WebGL initialization.
+  if(location.hash.startsWith('#gift=')){
+    const loading=document.getElementById('opening-gift');
+    try{
+      const key='yoyo:forward';
+      const pending=sessionStorage.getItem(key);
+      sessionStorage.removeItem(key);
+      if(pending===location.hash && /MicroMessenger/i.test(navigator.userAgent)){
+        loading.dataset.forwarding='true';
+        document.getElementById('opening-text').textContent='正在为您打包...';
+      }
+    }catch{}
+    document.documentElement.classList.add('gift-boot');
+  }
+</script>
+<!-- end-web -->
 <header>
   <a class="brand" href="./" aria-label="YOYO">
     <!-- Clip the white margins in the original images' own coordinate systems. -->
@@ -132,7 +150,6 @@
   </div>
 </section>
 <!-- web-only -->
-<div id="opening-gift" hidden><strong id="opening-text">奶茶送到啦，正在打开…</strong><a id="make-new" hidden href="./">我也做一杯</a></div>
 <div id="share-panel" role="dialog" aria-modal="true" aria-labelledby="share-title" hidden>
   <div class="send-sheet">
     <button type="button" aria-label="关闭" id="close-share">×</button>
