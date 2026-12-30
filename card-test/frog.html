@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ece6da">
+  <link rel="icon" href="./brand/cup.png">
+
+  <base href="../">
+  <title>有人请你喝奶茶 · YOYO</title>
+  <meta name="robots" content="noindex">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="有人请你喝奶茶 · YOYO">
+  <meta property="og:description" content="拆开杯套，看看给你留的小纸条。">
+  <meta property="og:image" content="https://aprilyou886.github.io/yoyo-tea/card-test/frog.jpg">
+  <meta property="og:image:alt" content="奶蛙杯套奶茶">
+  <link rel="image_src" href="https://aprilyou886.github.io/yoyo-tea/card-test/frog.jpg">
+  <!-- web-only -->
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="拆开杯套，看看给你留的小纸条。">
+  <script>if(location.hash.startsWith('#gift='))document.documentElement.classList.add('gift-boot')</script>
+  <style>.gift-boot body:before{content:'奶茶送到啦，正在打开…';position:fixed;inset:0;display:grid;place-items:center;z-index:39;background:#fff4eb;color:#724024}</style>
+  <!-- end-web -->
+  <script type="module" crossorigin src="./assets/index-CtPaVqjf.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-_lxpiBko.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-CgU8O-X3.css">
+</head>
+<body>
+  <img src="./card-test/frog.jpg" alt="" aria-hidden="true" style="position:fixed;left:-600px;width:360px;height:360px">
+  <div hidden id="missing" style="position:fixed;inset:0;z-index:9999;padding:30vh 28px 0;text-align:center;line-height:2;color:#703825;background:#fff4eb">
+    <strong>收礼链接缺少配方</strong><br>请让好友重新发送完整的收礼链接。<br><a href="./card-test/">返回分享测试</a>
+  </div>
+  <script>
+    if (!location.hash.startsWith('#gift=')) document.getElementById('missing').hidden=false
+    document.addEventListener('click',e=>{
+      if (e.target.closest('#sleeve-action')?.textContent==='我也做一杯') {
+        e.stopImmediatePropagation()
+        location.assign(document.baseURI)
+      }
+    },true)
+  </script>
+<header>
+  <a class="brand" href="./" aria-label="YOYO">
+    <!-- Clip the white margins in the original images' own coordinate systems. -->
+    <svg class="wordmark" viewBox="24 55 746 254" aria-hidden="true">
+      <defs>
+        <clipPath id="wordmark-shape">
+          <path d="M28 105C28 73 69 53 101 87L138 131Q148 141 155 129L186 76C210 40 257 65 238 103L189 185Q180 197 185 222L192 270C196 312 133 319 126 281L117 220Q115 205 102 193L45 138Q28 121 28 105Z"/>
+          <ellipse cx="319" cy="191" rx="92" ry="93"/>
+          <path d="M408 94C408 60 453 47 473 78L498 121Q505 133 514 122L552 76C581 43 618 74 592 107L536 176Q526 188 525 204L522 252C518 294 461 295 464 251L468 201Q469 187 457 171L419 122Q408 107 408 94Z"/>
+          <ellipse cx="670" cy="193" rx="95" ry="96"/>
+        </clipPath>
+      </defs>
+      <image href="./brand/yoyo.png" width="794" height="318" clip-path="url(#wordmark-shape)"/>
+    </svg>
+    <svg class="brand-cup" viewBox="0 32 556 818" aria-hidden="true">
+      <defs>
+        <clipPath id="cup-shape">
+          <path d="M312 216L348 55C354 22 449 37 444 68L407 228C469 239 542 263 547 286C559 356 547 359 524 366L490 563C526 577 515 636 480 655Q463 765 390 786C431 848 310 871 302 799L223 797C219 860 87 862 132 793L138 783Q50 757 46 626C-5 616 -18 515 46 519Q51 435 70 326C39 317 44 301 56 258Q62 239 78 234C119 217 209 208 312 216Z"/>
+        </clipPath>
+      </defs>
+      <image href="./brand/cup.png" width="562" height="858" clip-path="url(#cup-shape)"/>
+    </svg>
+  </a>
+  <!-- 分享、保存图片等操作按钮加在这里，沿用 .key 样式。 -->
+  <nav aria-label="整杯操作">
+    <button class="icon-button" type="button" id="sound" aria-label="音效" aria-pressed="true" data-tip="关闭音效">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 9h4l5-4v14l-5-4H3z"/><path class="on" d="M16 9q3 3 0 6m3-9q5 6 0 12"/><path class="mute" d="M16 10l5 5m0-5-5 5"/>
+      </svg>
+    </button>
+    <button class="icon-button" id="reset" type="button" aria-label="整杯重做" data-tip="整杯重做">
+      <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3.5 4v6h6M3.5 10a8.5 8.5 0 1 1 .5 6"/>
+      </svg>
+    </button>
+  </nav>
+</header>
+<main>
+  <!-- 层板由 src/station-layout.js 生成。 -->
+  <aside class="panel" id="left-panel" aria-label="茶底、方冰、奶与水果"></aside>
+  <section class="machine" aria-label="制作台">
+    <div class="bay">
+      <div class="stage" aria-label="可旋转的奶茶杯">
+        <div id="viewport"></div>
+        <button id="straw" type="button" aria-label="长按吸管饮用" aria-pressed="false" hidden></button>
+        <p id="render-error" class="stage-message" hidden>浏览器没有启用 3D 图形，暂时显示不了杯子。请完全退出浏览器后重新打开；如果仍然这样，请在浏览器设置中开启“图形加速”（硬件加速）。</p>
+        <p id="load-error" class="stage-message" role="alert" hidden></p>
+      </div>
+    </div>
+    <div class="dock">
+      <div class="stage-bottom">
+        <button class="key main" id="choose-lid" type="button" disabled>选杯盖</button>
+      </div>
+      <div id="finish" hidden>
+        <div id="lid-options" class="finish-row" role="group" aria-label="选择杯盖">
+          <button class="quiet" type="button" id="mix-more">继续调配</button>
+          <button class="key" type="button" data-lid="film"><svg viewBox="0 0 32 22" aria-hidden="true"><ellipse cx="16" cy="11" rx="14" ry="4"/><path d="M2 11v2a14 4 0 0 0 28 0v-2"/></svg>塑封</button>
+          <button class="key" type="button" data-lid="dome"><svg viewBox="0 0 32 22" aria-hidden="true"><path d="M4 15a12 12 0 0 1 24 0M2 15h28l1 3H1z"/><ellipse cx="16" cy="4" rx="4" ry="1"/></svg>透明盖</button>
+        </div>
+        <div id="straw-options" class="finish-row" role="group" aria-label="选择吸管" hidden>
+          <button class="key" type="button" data-straw="pink" aria-label="插入粉色吸管"><i></i></button>
+          <button class="key" type="button" data-straw="blue" aria-label="插入蓝色吸管"><i></i></button>
+          <button class="key" type="button" data-straw="white" aria-label="插入白色吸管"><i></i></button>
+        </div>
+        <div id="sip-tools" hidden>
+          <button class="key main" type="button" id="drink">自己饮用</button>
+        </div>
+        <div id="sound-error" role="status"></div>
+      </div>
+    </div>
+  </section>
+  <aside class="panel" id="right-panel" aria-label="小料与奶盖"></aside>
+</main>
+<section id="result" aria-labelledby="flavor-name" hidden>
+  <h1 id="flavor" aria-live="polite">
+    <span id="flavor-title" lang="en"></span>
+    <span id="flavor-name"></span>
+  </h1>
+  <div class="headline" role="status"></div>
+  <section id="sleeves" aria-labelledby="sleeve-title" hidden>
+    <div id="sleeve-heading" aria-live="polite">
+      <h2 id="sleeve-title">挑选杯套</h2>
+      <p id="sleeve-note"></p>
+    </div>
+    <div id="sleeve-tools">
+      <div id="sleeve-list" role="group" aria-label="杯套款式"></div>
+      <div id="gift-editor" hidden>
+        <input id="gift-note" type="text" autocomplete="off" placeholder="给 TA 留句话吧（选填）" aria-label="给好友的留言" maxlength="28">
+        <button id="phrase" type="button">换一句</button>
+      </div>
+      <div id="sleeve-buttons">
+        <button class="key" type="button" id="sleeve-back">返回</button>
+        <button class="key" type="button" id="sleeve-action" disabled>确认杯套</button>
+        <button class="key" id="share-wx" type="button" hidden>分享给微信好友</button>
+      </div>
+      <span id="send-error" role="alert" hidden></span>
+    </div>
+  </section>
+  <div class="actions">
+    <div id="choices">
+      <button class="key" id="mine"><svg viewBox="0 0 24 24"><path d="M4 7h16M6 7l1.5 14h9L18 7M12 7l2-5h4"/><circle cx="11" cy="17" r=".7"/><circle cx="14" cy="14" r=".7"/></svg>自己喝</button>
+      <button class="key" id="gift" type="button"><svg viewBox="0 0 24 24"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C1 8 6-3 12 8c6-11 11 0 0 0Z"/></svg>送给 TA</button>
+    </div>
+  </div>
+</section>
+<!-- web-only -->
+<div id="opening-gift" hidden><strong id="opening-text">奶茶送到啦，正在打开…</strong><a id="make-new" hidden href="./">我也做一杯</a></div>
+<div id="share-panel" role="dialog" aria-modal="true" aria-labelledby="share-title" hidden>
+  <div class="send-sheet">
+    <button type="button" aria-label="关闭" id="close-share">×</button>
+    <div class="stamp">YOYO　·　奶茶邮局</div>
+    <h2 id="share-title">分享给微信好友</h2>
+    <p id="share-hint" role="status"></p>
+    <input id="gift-url" readonly hidden aria-label="收礼链接">
+    <button id="send-link" type="button">打开系统分享</button>
+    <button id="copy-gift" type="button">复制收礼链接</button>
+    <a id="view-gift" target="_blank" rel="noopener noreferrer">打开收礼页预览 ↗</a>
+    <small>拿到链接的人都能查看配方和留言，请勿填写隐私信息。</small>
+  </div>
+</div>
+<!-- end-web -->
+</body>
+</html>
