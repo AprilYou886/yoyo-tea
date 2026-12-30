@@ -12,9 +12,9 @@
   <script>if(location.hash.startsWith('#gift='))document.documentElement.classList.add('gift-boot')</script>
   <style>.gift-boot body:before{content:'奶茶送到啦，正在打开…';position:fixed;inset:0;display:grid;place-items:center;z-index:39;background:#fff4eb;color:#724024}</style>
   <!-- end-web -->
-  <script type="module" crossorigin src="./assets/index-CtPaVqjf.js"></script>
+  <script type="module" crossorigin src="./assets/index-DgEd-Md9.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/three-_lxpiBko.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-CgU8O-X3.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-BrmZGBRk.css">
 </head>
 <body>
 <header>
@@ -131,9 +131,14 @@
     <h2 id="share-title">分享给微信好友</h2>
     <p id="share-hint" role="status"></p>
     <input id="gift-url" readonly hidden aria-label="收礼链接">
-    <button id="send-link" type="button">打开系统分享</button>
+    <img id="gift-qr" alt="用微信扫一扫打开这杯奶茶" hidden>
+    <a id="save-qr" download="YOYO-奶茶分享码.png" hidden>保存二维码</a>
+    <div class="link-actions">
+    <button id="send-link" type="button">系统分享</button>
     <button id="copy-gift" type="button">复制收礼链接</button>
-    <a id="view-gift" target="_blank" rel="noopener noreferrer">打开收礼页预览 ↗</a>
+    <a id="view-gift" target="_blank" rel="noopener noreferrer">预览收礼页 ↗</a>
+    </div>
+    <p id="share-feedback" role="status"></p>
     <small>拿到链接的人都能查看配方和留言，请勿填写隐私信息。</small>
   </div>
 </div>
