@@ -7,10 +7,10 @@
   <link rel="icon" href="./brand/cup.png">
 
   <base href="../">
-  <title>有人请你喝奶茶 · YOYO</title>
+  <title>亲手为你做了杯奶茶 · YOYO</title>
   <meta name="robots" content="noindex">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="有人请你喝奶茶 · YOYO">
+  <meta property="og:title" content="亲手为你做了杯奶茶 · YOYO">
   <meta property="og:description" content="拆开杯套，看看给你留的小纸条。">
   <meta property="og:image" content="https://aprilyou886.github.io/yoyo-tea/card-test/frog.jpg">
   <meta property="og:image:alt" content="奶蛙杯套奶茶">
@@ -18,12 +18,11 @@
   <!-- web-only -->
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="拆开杯套，看看给你留的小纸条。">
-  <script>if(location.hash.startsWith('#gift='))document.documentElement.classList.add('gift-boot')</script>
-  <style>.gift-boot body:before{content:'奶茶送到啦，正在打开…';position:fixed;inset:0;display:grid;place-items:center;z-index:39;background:#fff4eb;color:#724024}</style>
+  <style>.gift-boot #opening-gift[hidden]{display:flex!important}</style>
   <!-- end-web -->
-  <script type="module" crossorigin src="./assets/index-CtPaVqjf.js"></script>
+  <script type="module" crossorigin src="./assets/index-DZMpXRBF.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/three-_lxpiBko.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-CgU8O-X3.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-wLsMLShJ.css">
 </head>
 <body>
   <img src="./card-test/frog.jpg" alt="" aria-hidden="true" style="position:fixed;left:-600px;width:360px;height:360px">
@@ -39,6 +38,25 @@
       }
     },true)
   </script>
+<!-- web-only -->
+<div id="opening-gift" hidden><strong id="opening-text">奶茶送到啦，正在打开…</strong><a id="make-new" hidden href="./">我也做一杯</a></div>
+<script>
+  // Use one loading screen from the first paint through WebGL initialization.
+  if(location.hash.startsWith('#gift=')){
+    const loading=document.getElementById('opening-gift');
+    try{
+      const key='yoyo:forward';
+      const pending=sessionStorage.getItem(key);
+      sessionStorage.removeItem(key);
+      if(pending===location.hash && /MicroMessenger/i.test(navigator.userAgent)){
+        loading.dataset.forwarding='true';
+        document.getElementById('opening-text').textContent='正在为您打包...';
+      }
+    }catch{}
+    document.documentElement.classList.add('gift-boot');
+  }
+</script>
+<!-- end-web -->
 <header>
   <a class="brand" href="./" aria-label="YOYO">
     <!-- Clip the white margins in the original images' own coordinate systems. -->
@@ -145,7 +163,6 @@
   </div>
 </section>
 <!-- web-only -->
-<div id="opening-gift" hidden><strong id="opening-text">奶茶送到啦，正在打开…</strong><a id="make-new" hidden href="./">我也做一杯</a></div>
 <div id="share-panel" role="dialog" aria-modal="true" aria-labelledby="share-title" hidden>
   <div class="send-sheet">
     <button type="button" aria-label="关闭" id="close-share">×</button>
@@ -153,9 +170,14 @@
     <h2 id="share-title">分享给微信好友</h2>
     <p id="share-hint" role="status"></p>
     <input id="gift-url" readonly hidden aria-label="收礼链接">
-    <button id="send-link" type="button">打开系统分享</button>
+    <img id="gift-qr" alt="用微信扫一扫打开这杯奶茶" hidden>
+    <a id="save-qr" download="YOYO-奶茶分享码.png" hidden>保存二维码</a>
+    <div class="link-actions">
+    <button id="send-link" type="button">系统分享</button>
     <button id="copy-gift" type="button">复制收礼链接</button>
-    <a id="view-gift" target="_blank" rel="noopener noreferrer">打开收礼页预览 ↗</a>
+    <a id="view-gift" target="_blank" rel="noopener noreferrer">预览收礼页 ↗</a>
+    </div>
+    <p id="share-feedback" role="status"></p>
     <small>拿到链接的人都能查看配方和留言，请勿填写隐私信息。</small>
   </div>
 </div>
