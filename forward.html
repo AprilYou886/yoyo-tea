@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>正在为您打包 · YOYO</title>
+  <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff4eb;color:#724024;font:600 16px/1.6 system-ui;text-align:center}</style>
+</head>
+<body>
+  <p role="status">正在为您打包...</p>
+  <script>
+    // Enter the normal card document with a one-use marker in the scanning
+    // tab only. No recipe or note is sent to the static server.
+    const sleeves=["puppy","kitty","lounge","blank","flat","laugh"];
+    const match=/^#([a-z]+)=([A-Za-z0-9_-]{1,2048})$/.exec(location.hash);
+    if(match&&sleeves.includes(match[1])){
+      const card=new URL('./gift-'+match[1]+'.html',location.href);
+      card.hash='gift='+match[2];
+      try{
+        sessionStorage.setItem('yoyo:forward',card.hash);
+      }catch{
+        card.hash='send='+match[2];
+      }
+      location.replace(card.href);
+    }else{
+      document.querySelector('p').textContent='分享码不完整，请回到制作页重新扫码。';
+    }
+  </script>
+</body>
+</html>

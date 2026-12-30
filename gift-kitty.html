@@ -18,28 +18,34 @@
   <meta name="description" content="拆开杯套，看看今天给你做了什么。">
   <style>.gift-boot #opening-gift[hidden]{display:flex!important}</style>
   <!-- end-web -->
-  <script type="module" crossorigin src="./assets/index-DZMpXRBF.js"></script>
+  <script type="module" crossorigin src="./assets/index-Dgw-X5rg.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/three-_lxpiBko.js">
   <link rel="stylesheet" crossorigin href="./assets/index-wLsMLShJ.css">
 </head>
 <body>
   <img src="./covers/kitty.jpg" alt="" aria-hidden="true" style="position:fixed;left:-600px;width:360px;height:360px">
-  <script>if(!location.hash.startsWith('#gift='))location.replace('./')</script>
+  <script>if(!/^#(gift|send)=/.test(location.hash))location.replace('./')</script>
 <!-- web-only -->
 <div id="opening-gift" hidden><strong id="opening-text">奶茶送到啦，正在打开…</strong><a id="make-new" hidden href="./">我也做一杯</a></div>
 <script>
   // Use one loading screen from the first paint through WebGL initialization.
-  if(location.hash.startsWith('#gift=')){
+  if(location.hash.startsWith('#gift=')||location.hash.startsWith('#send=')){
     const loading=document.getElementById('opening-gift');
+    // A scan may be in a WebView without session storage. Strip its one-use
+    // prefix before the menu can share the current URL.
+    let forwarding=location.hash.startsWith('#send=');
+    if(forwarding)history.replaceState(null,'','#gift='+location.hash.slice(6));
     try{
       const key='yoyo:forward';
       const pending=sessionStorage.getItem(key);
       sessionStorage.removeItem(key);
-      if(pending===location.hash && /MicroMessenger/i.test(navigator.userAgent)){
-        loading.dataset.forwarding='true';
-        document.getElementById('opening-text').textContent='正在为您打包...';
-      }
+      forwarding=forwarding||pending===location.hash;
     }catch{}
+    if(forwarding||history.state?.forwarding===location.hash){
+      history.replaceState({forwarding:location.hash},'');
+      loading.dataset.forwarding='true';
+      document.getElementById('opening-text').textContent='正在为您打包...';
+    }
     document.documentElement.classList.add('gift-boot');
   }
 </script>
@@ -157,7 +163,7 @@
     <h2 id="share-title">分享给微信好友</h2>
     <p id="share-hint" role="status"></p>
     <input id="gift-url" readonly hidden aria-label="收礼链接">
-    <img id="gift-qr" alt="用微信扫一扫打开这杯奶茶" hidden>
+    <img id="gift-qr" alt="制作人用微信扫码进入转发页" hidden>
     <a id="save-qr" download="YOYO-奶茶分享码.png" hidden>保存二维码</a>
     <div class="link-actions">
     <button id="send-link" type="button">系统分享</button>
